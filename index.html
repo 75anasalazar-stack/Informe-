@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Biblioteca · Semestre-B 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy:    #0D1B2A;
+    --navy2:   #1A2E45;
+    --blue:    #1D5FA8;
+    --sky:     #3B8EE0;
+    --gold:    #C9922B;
+    --gold2:   #F0BA5A;
+    --cream:   #F5F0E8;
+    --mint:    #2DBF8A;
+    --red:     #D94F3D;
+    --purple:  #7C4DCC;
+    --card-bg: #162235;
+    --border:  rgba(255,255,255,0.08);
+    --text:    #E8EDF5;
+    --muted:   #8BA0BB;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    position: relative;
+    padding: 72px 40px 56px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #091420 0%, #12243A 50%, #0D1B2A 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 40%, rgba(29,95,168,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(201,146,43,0.18) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.08;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .hero-title span { color: var(--gold2); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+    margin-top: 10px;
+  }
+  .hero-badge {
+    background: rgba(201,146,43,0.15);
+    border: 1px solid rgba(201,146,43,0.4);
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-badge .big { font-size: 36px; font-weight: 700; color: var(--gold2); display: block; line-height: 1; }
+  .hero-badge .sm  { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* ── KPI STRIP ────────────────────────────────── */
+  .kpi-strip {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi {
+    background: var(--card-bg);
+    padding: 22px 28px;
+    transition: background .2s;
+  }
+  .kpi:hover { background: #1d2f45; }
+  .kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--sky);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kpi-val.gold { color: var(--gold2); }
+  .kpi-val.mint { color: var(--mint); }
+  .kpi-val.red  { color: #e87070; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .kpi-sub   { font-size: 11px; color: rgba(139,160,187,.6); margin-top: 2px; }
+
+  /* ── NAV ──────────────────────────────────────── */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,27,42,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    gap: 2px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--gold2); border-bottom-color: var(--gold2); }
+
+  /* ── LAYOUT ───────────────────────────────────── */
+  .main { max-width: 1280px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+  .section-desc { color: var(--muted); font-size: 14px; margin-bottom: 32px; max-width: 720px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  /* ── CARD ─────────────────────────────────────── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--blue), var(--gold));
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .card:hover::before { opacity: 1; }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .card.full { grid-column: 1 / -1; }
+
+  .chart-wrap { position: relative; }
+  .chart-wrap canvas { max-width: 100%; }
+
+  /* ── TABLE ────────────────────────────────────── */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl th {
+    text-align: left; padding: 9px 14px;
+    background: rgba(29,95,168,.25);
+    color: var(--sky); font-weight: 600;
+    font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .tbl td { padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: rgba(255,255,255,.03); }
+  .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl .bar-cell { width: 120px; }
+  .mini-bar { height: 6px; border-radius: 3px; background: var(--blue); }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-blue   { background: rgba(59,142,224,.2); color: var(--sky); }
+  .badge-gold   { background: rgba(201,146,43,.2); color: var(--gold2); }
+  .badge-mint   { background: rgba(45,191,138,.2); color: var(--mint); }
+  .badge-purple { background: rgba(124,77,204,.2); color: #b48ef5; }
+  .badge-red    { background: rgba(217,79,61,.2);  color: #e87070; }
+
+  /* ── INSIGHT CARDS ────────────────────────────── */
+  .insights { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 16px; margin-top: 32px; }
+  .insight {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    border-left: 3px solid var(--gold);
+  }
+  .insight.blue   { border-left-color: var(--sky); }
+  .insight.mint   { border-left-color: var(--mint); }
+  .insight.purple { border-left-color: var(--purple); }
+  .insight.red    { border-left-color: var(--red); }
+  .insight-icon { font-size: 22px; margin-bottom: 8px; }
+  .insight-title { font-weight: 600; color: #fff; font-size: 14px; margin-bottom: 6px; }
+  .insight-body  { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .insight-body strong { color: var(--text); }
+
+  /* ── SUGERENCIAS ──────────────────────────────── */
+  .sug-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 20px; }
+  .sug-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .sug-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  .sug-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .sug-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; flex-shrink: 0;
+  }
+  .sug-num.n1 { background: rgba(29,95,168,.3);  color: var(--sky); }
+  .sug-num.n2 { background: rgba(201,146,43,.3); color: var(--gold2); }
+  .sug-num.n3 { background: rgba(45,191,138,.3); color: var(--mint); }
+  .sug-num.n4 { background: rgba(124,77,204,.3); color: #b48ef5; }
+  .sug-num.n5 { background: rgba(217,79,61,.3);  color: #e87070; }
+  .sug-num.n6 { background: rgba(59,142,224,.25); color: #7EC8F7; }
+  .sug-num.n7 { background: rgba(201,146,43,.25); color: #f5d48a; }
+  .sug-title { font-weight: 700; color: #fff; font-size: 15px; line-height: 1.3; }
+  .sug-area  { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  .sug-body  { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .sug-body ul { margin: 10px 0 0 0; padding: 0; list-style: none; }
+  .sug-body li { padding: 5px 0 5px 18px; position: relative; border-bottom: 1px solid var(--border); }
+  .sug-body li:last-child { border-bottom: none; }
+  .sug-body li::before { content: '→'; position: absolute; left: 0; color: var(--gold2); font-size: 12px; }
+  .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; margin-right: 4px; margin-top: 10px;
+  }
+  .tag-impact { background: rgba(45,191,138,.15); color: var(--mint); border: 1px solid rgba(45,191,138,.3); }
+  .tag-low    { background: rgba(201,146,43,.15); color: var(--gold2); border: 1px solid rgba(201,146,43,.3); }
+  .tag-med    { background: rgba(29,95,168,.2);   color: var(--sky);   border: 1px solid rgba(29,95,168,.4); }
+  .tag-high   { background: rgba(217,79,61,.15);  color: #e87070;      border: 1px solid rgba(217,79,61,.3); }
+  .tag-quick  { background: rgba(124,77,204,.15); color: #b48ef5;      border: 1px solid rgba(124,77,204,.3); }
+
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* ── PROGRESS BARS ────────────────────────────── */
+  .prog-list { display: flex; flex-direction: column; gap: 12px; }
+  .prog-row { }
+  .prog-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .prog-label { font-size: 12px; color: var(--text); }
+  .prog-val   { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .prog-bar   { height: 7px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .prog-fill  { height: 100%; border-radius: 4px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section.active .card,
+  .section.active .sug-card,
+  .section.active .insight {
+    animation: fadeUp .45s ease both;
+  }
+  .section.active .card:nth-child(2)  { animation-delay: .05s; }
+  .section.active .card:nth-child(3)  { animation-delay: .10s; }
+  .section.active .card:nth-child(4)  { animation-delay: .15s; }
+  .section.active .sug-card:nth-child(2)  { animation-delay: .06s; }
+  .section.active .sug-card:nth-child(3)  { animation-delay: .12s; }
+  .section.active .sug-card:nth-child(4)  { animation-delay: .18s; }
+  .section.active .sug-card:nth-child(5)  { animation-delay: .24s; }
+  .section.active .sug-card:nth-child(6)  { animation-delay: .30s; }
+  .section.active .sug-card:nth-child(7)  { animation-delay: .36s; }
+
+  .highlight-box {
+    background: rgba(201,146,43,.08);
+    border: 1px solid rgba(201,146,43,.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .highlight-box strong { color: var(--gold2); }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: rgba(139,160,187,.5);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-badge { display: none; }
+    .kpi-strip { grid-template-columns: 1fr 1fr; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero { padding: 48px 20px 36px; }
+    .main { padding: 24px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">📚 Sistema de Biblioteca · Informe Semestral</div>
+      <h1 class="hero-title">Análisis <span>Semestre-B</span><br>2025</h1>
+      <p class="hero-sub">Estudio profundo de préstamos y renovaciones del periodo comprendido entre el <strong style="color:#fff">9 de agosto</strong> y el <strong style="color:#fff">4 de diciembre de 2025</strong>, con indicadores de uso, patrones temporales y recomendaciones estratégicas.</p>
+    </div>
+    <div class="hero-badge">
+      <span class="big">3,222</span>
+      <span class="sm">Total Transacciones<br>Semestre-B</span>
+    </div>
+  </div>
+</header>
+
+<!-- KPI STRIP -->
+<div class="kpi-strip">
+  <div class="kpi">
+    <div class="kpi-val">1,931</div>
+    <div class="kpi-label">Préstamos realizados</div>
+    <div class="kpi-sub">59.93 % del total</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val gold">1,291</div>
+    <div class="kpi-label">Renovaciones</div>
+    <div class="kpi-sub">40.07 % del total</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val mint">532</div>
+    <div class="kpi-label">Usuarios únicos</div>
+    <div class="kpi-sub">Promedio 6.1 transacc./usuario</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val red">23.81%</div>
+    <div class="kpi-label">Participación</div>
+    <div class="kpi-sub">de 2,255 alumnos inscritos</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav" id="mainNav">
+    <button class="nav-btn active" data-sec="resumen">Resumen general</button>
+    <button class="nav-btn" data-sec="categorias">Por Categoría</button>
+    <button class="nav-btn" data-sec="facultades">Por Facultad</button>
+    <button class="nav-btn" data-sec="escuelas">Por Escuela</button>
+    <button class="nav-btn" data-sec="temporal">Análisis temporal</button>
+    <button class="nav-btn" data-sec="temas">Temas y Títulos</button>
+    <button class="nav-btn" data-sec="usuarios">Usuarios únicos</button>
+    <button class="nav-btn" data-sec="sugerencias">💡 Sugerencias</button>
+  </nav>
+</div>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 1: RESUMEN
+════════════════════════════════════════════════════════ -->
+<section id="sec-resumen" class="section active">
+  <h2 class="section-title">Resumen general</h2>
+  <p class="section-desc">Panorama completo del semestre: distribución de préstamos y renovaciones, evolución comparativa con periodos anteriores y colecciones especiales.</p>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Préstamos vs Renovaciones</div>
+      <div class="chart-wrap"><canvas id="chartDonut" height="220"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Usuarios activos histórico</div>
+      <div class="chart-wrap"><canvas id="chartHistorico" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-bottom:20px">
+    <div class="card-title">Evolución de préstamos y renovaciones — Comparativa histórica de volumen total</div>
+    <div class="chart-wrap"><canvas id="chartComparativa" height="140"></canvas></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Colecciones especiales — Semestre-B 2025</div>
+      <div class="chart-wrap"><canvas id="chartColecciones" height="220"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Colecciones especiales — Tendencia histórica (%)</div>
+      <div class="chart-wrap"><canvas id="chartColTendencia" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insights">
+    <div class="insight">
+      <div class="insight-icon">📉</div>
+      <div class="insight-title">Caída respecto a Ago-Dic 2024</div>
+      <div class="insight-body">El total de transacciones bajó de <strong>3,566</strong> a <strong>3,222</strong>, una reducción de <strong>9.7 %</strong>. La participación también descendió del 26.42 % al 23.81 %.</div>
+    </div>
+    <div class="insight blue">
+      <div class="insight-icon">🔄</div>
+      <div class="insight-title">Alta tasa de renovaciones</div>
+      <div class="insight-body">Las renovaciones representan el <strong>40.07 %</strong> del total, mostrando que los materiales son consultados de manera extendida y que los usuarios valoran prolongar los préstamos.</div>
+    </div>
+    <div class="insight mint">
+      <div class="insight-icon">📚</div>
+      <div class="insight-title">Colección creacionista duplicada</div>
+      <div class="insight-body">Pasó de <strong>0.62 %</strong> (2024) a <strong>1.62 %</strong> este semestre. Se incorporaron también Recursos Didácticos (0.30 %) y Colección de Consulta (0.12 %).</div>
+    </div>
+    <div class="insight purple">
+      <div class="insight-icon">👤</div>
+      <div class="insight-title">Solo 1 de 4 alumnos usa la biblioteca</div>
+      <div class="insight-body">Con 2,255 alumnos inscritos en modalidad presencial, únicamente <strong>532 usuarios únicos</strong> realizaron al menos un préstamo. El 76.19 % no interactuó con el acervo físico.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 2: CATEGORÍAS
+════════════════════════════════════════════════════════ -->
+<section id="sec-categorias" class="section">
+  <h2 class="section-title">Análisis por Categoría</h2>
+  <p class="section-desc">Distribución de préstamos y renovaciones según el tipo de usuario, con promedios de transacciones por persona.</p>
+
+  <div class="highlight-box">
+    Los <strong>Alumnos de Licenciatura</strong> generan el mayor volumen absoluto (73.95 % de préstamos), pero los <strong>Docentes</strong> lideran en uso per cápita: en renovaciones registran un promedio de <strong>8.6 por persona</strong>, muy por encima del resto de categorías.
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Préstamos por categoría</div>
+      <div class="chart-wrap"><canvas id="chartCatPrestamos" height="240"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Renovaciones por categoría</div>
+      <div class="chart-wrap"><canvas id="chartCatRenos" height="240"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Promedio préstamos por usuario</div>
+      <div class="prog-list" id="promPrestamos"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Promedio renovaciones por usuario</div>
+      <div class="prog-list" id="promRenos"></div>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-top:20px">
+    <div class="card-title">Comparativa volumen préstamos vs renovaciones por categoría</div>
+    <div class="chart-wrap"><canvas id="chartCatCombo" height="160"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 3: FACULTADES
+════════════════════════════════════════════════════════ -->
+<section id="sec-facultades" class="section">
+  <h2 class="section-title">Análisis por Facultad</h2>
+  <p class="section-desc">Ciencias de la Salud domina con el 45.38 % del total. Las diferencias entre facultades revelan oportunidades para fortalecer el acervo especializado.</p>
+
+  <div class="card full" style="margin-bottom:20px">
+    <div class="card-title">Total transacciones por facultad (Préstamos + Renovaciones)</div>
+    <div class="chart-wrap"><canvas id="chartFacTotal" height="200"></canvas></div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Préstamos por facultad (%)</div>
+      <div class="chart-wrap"><canvas id="chartFacPie" height="260"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Promedio transacciones/usuario por facultad</div>
+      <div class="chart-wrap"><canvas id="chartFacProm" height="260"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-title">Tabla detallada por facultad — Semestre-B</div>
+    <table class="tbl" id="tableFac">
+      <thead>
+        <tr>
+          <th>Facultad</th>
+          <th class="num">Préstamos</th>
+          <th class="num">Renov.</th>
+          <th class="num">Total</th>
+          <th class="num">%</th>
+          <th>Distribución</th>
+        </tr>
+      </thead>
+      <tbody id="tableFacBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 4: ESCUELAS
+════════════════════════════════════════════════════════ -->
+<section id="sec-escuelas" class="section">
+  <h2 class="section-title">Análisis por Escuela</h2>
+  <p class="section-desc">Médico Cirujano representa el 28.43 % de todo el semestre. Se presentan las Top 15 escuelas por volumen y los promedios por usuario.</p>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Top 15 escuelas — Préstamos</div>
+      <div class="chart-wrap"><canvas id="chartEscPrest" height="320"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top 15 escuelas — Renovaciones</div>
+      <div class="chart-wrap"><canvas id="chartEscRenos" height="320"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-title">Promedio de renovaciones por usuario — Top escuelas</div>
+    <div class="chart-wrap"><canvas id="chartEscPromRenos" height="180"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 5: TEMPORAL
+════════════════════════════════════════════════════════ -->
+<section id="sec-temporal" class="section">
+  <h2 class="section-title">Análisis temporal</h2>
+  <p class="section-desc">Distribución de préstamos y renovaciones por mes, día de la semana y franja horaria, revelando patrones de comportamiento del usuario.</p>
+
+  <div class="card full" style="margin-bottom:20px">
+    <div class="card-title">Préstamos y Renovaciones por mes</div>
+    <div class="chart-wrap"><canvas id="chartMes" height="160"></canvas></div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Préstamos por día de la semana</div>
+      <div class="chart-wrap"><canvas id="chartDiaP" height="220"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Renovaciones por día de la semana</div>
+      <div class="chart-wrap"><canvas id="chartDiaR" height="220"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card full" style="margin-bottom:20px">
+    <div class="card-title">Distribución horaria — Préstamos (franja 7h–20h)</div>
+    <div class="chart-wrap"><canvas id="chartHoraP" height="160"></canvas></div>
+  </div>
+
+  <div class="card full">
+    <div class="card-title">Distribución horaria — Renovaciones (24 horas)</div>
+    <div class="chart-wrap"><canvas id="chartHoraR" height="160"></canvas></div>
+  </div>
+
+  <div class="insights" style="margin-top:24px">
+    <div class="insight">
+      <div class="insight-icon">📅</div>
+      <div class="insight-title">Agosto = inicio intenso</div>
+      <div class="insight-body"><strong>31.02 %</strong> de los préstamos ocurren en agosto, pero solo el <strong>15.41 %</strong> de renovaciones. El interés disminuye marcadamente en noviembre.</div>
+    </div>
+    <div class="insight blue">
+      <div class="insight-icon">🗓️</div>
+      <div class="insight-title">Miércoles y jueves, días pico</div>
+      <div class="insight-body">Préstamos: miércoles <strong>22.06 %</strong> y jueves <strong>21.60 %</strong>. Las renovaciones son más activas el martes, posiblemente por vencimientos lunes-martes.</div>
+    </div>
+    <div class="insight mint">
+      <div class="insight-icon">🕐</div>
+      <div class="insight-title">Pico de préstamos al mediodía</div>
+      <div class="insight-body">La hora de mayor actividad es <strong>12h–13h (11.60 %)</strong>, seguida de la tarde-noche (17h–19h). Las renovaciones se concentran en la mañana temprana (7h–9h).</div>
+    </div>
+    <div class="insight red">
+      <div class="insight-icon">🌙</div>
+      <div class="insight-title">Actividad nocturna en renovaciones</div>
+      <div class="insight-body">El <strong>11.84 %</strong> de renovaciones ocurre entre 21h y 23h (domingos incluidos), evidenciando uso intensivo del sistema en línea fuera de horario físico.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 6: TEMAS Y TÍTULOS
+════════════════════════════════════════════════════════ -->
+<section id="sec-temas" class="section">
+  <h2 class="section-title">Temas y Títulos</h2>
+  <p class="section-desc">Los diez temas más solicitados en préstamos y renovaciones, y el ranking de los títulos con mayor circulación durante el semestre.</p>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Top 10 temas — Préstamos</div>
+      <div class="chart-wrap"><canvas id="chartTemaP" height="280"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top 10 temas — Renovaciones</div>
+      <div class="chart-wrap"><canvas id="chartTemaR" height="280"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-title">📖 Top 10 títulos más prestados y renovados — Semestre-B</div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Título</th>
+          <th>Materia</th>
+          <th class="num">Transacciones</th>
+          <th>Actividad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Embriología humana y biología del desarrollo — Moore</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">121</td><td><div class="mini-bar" style="width:100%"></div></td></tr>
+        <tr><td>2</td><td>Moore anatomía con orientación clínica</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">76</td><td><div class="mini-bar" style="width:63%"></div></td></tr>
+        <tr><td>3</td><td>Histología</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">53</td><td><div class="mini-bar" style="width:44%"></div></td></tr>
+        <tr><td>4</td><td>Netter. Atlas de anatomía humana</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">45</td><td><div class="mini-bar" style="width:37%"></div></td></tr>
+        <tr><td>5</td><td>Microbiología y parasitología humana</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">36</td><td><div class="mini-bar" style="width:30%"></div></td></tr>
+        <tr><td>6</td><td>Clasificación de intervenciones de enfermería (NIC)</td><td><span class="badge badge-blue">Enfermería</span></td><td class="num">32</td><td><div class="mini-bar" style="width:26%"></div></td></tr>
+        <tr><td>7</td><td>Gray anatomía para estudiantes</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">30</td><td><div class="mini-bar" style="width:25%"></div></td></tr>
+        <tr><td>8</td><td>El secreto de las zonas azules</td><td><span class="badge badge-gold">Bienestar</span></td><td class="num">29</td><td><div class="mini-bar" style="width:24%; background:var(--gold)"></div></td></tr>
+        <tr><td>9</td><td>Murray. Microbiología médica básica</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">28</td><td><div class="mini-bar" style="width:23%"></div></td></tr>
+        <tr><td>10</td><td>Histología básica</td><td><span class="badge badge-blue">Ciencias Salud</span></td><td class="num">28</td><td><div class="mini-bar" style="width:23%"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 7: USUARIOS
+════════════════════════════════════════════════════════ -->
+<section id="sec-usuarios" class="section">
+  <h2 class="section-title">Usuarios únicos</h2>
+  <p class="section-desc">Análisis de los 532 usuarios únicos que realizaron préstamos y de los 273 que además renovaron, desglosado por categoría y facultad.</p>
+
+  <div class="grid-3" style="margin-bottom:20px">
+    <div class="card" style="text-align:center; padding:32px 20px;">
+      <div style="font-size:48px; font-family:'Playfair Display',serif; color:var(--sky); font-weight:700;">527</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px;">Usuarios que prestaron<br><span style="color:var(--text); font-size:11px;">Semestre-B</span></div>
+    </div>
+    <div class="card" style="text-align:center; padding:32px 20px;">
+      <div style="font-size:48px; font-family:'Playfair Display',serif; color:var(--gold2); font-weight:700;">273</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px;">Usuarios que renovaron<br><span style="color:var(--text); font-size:11px;">51.8 % de los que prestaron</span></div>
+    </div>
+    <div class="card" style="text-align:center; padding:32px 20px;">
+      <div style="font-size:48px; font-family:'Playfair Display',serif; color:var(--mint); font-weight:700;">532</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:6px;">Usuarios únicos totales<br><span style="color:var(--text); font-size:11px;">+5 de verano que renovaron</span></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">Usuarios que prestaron — por categoría</div>
+      <div class="chart-wrap"><canvas id="chartUsrCatP" height="240"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Usuarios que renovaron — por categoría</div>
+      <div class="chart-wrap"><canvas id="chartUsrCatR" height="240"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Usuarios que prestaron — por facultad</div>
+      <div class="chart-wrap"><canvas id="chartUsrFacP" height="280"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Usuarios que renovaron — por facultad</div>
+      <div class="chart-wrap"><canvas id="chartUsrFacR" height="280"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN 8: SUGERENCIAS
+════════════════════════════════════════════════════════ -->
+<section id="sec-sugerencias" class="section">
+  <h2 class="section-title">💡 Sugerencias estratégicas</h2>
+  <p class="section-desc">Recomendaciones derivadas directamente del análisis de datos para mejorar el impacto, la cobertura y la experiencia del servicio bibliotecario.</p>
+
+  <div class="sug-grid">
+
+    <div class="sug-card">
+      <div class="sug-header">
+        <div class="sug-num n1">1</div>
+        <div>
+          <div class="sug-title">Campaña de captación para el 76 % inactivo</div>
+          <div class="sug-area">Cobertura y participación</div>
+        </div>
+      </div>
+      <div class="sug-body">
+        Solo 532 de 2,255 alumnos inscritos usaron la biblioteca. Existe una oportunidad enorme en facultades con baja participación como Psicología (3.32 %) e Ingeniería (2.76 %).
+        <ul>
+          <li>Talleres de inducción al uso del acervo por facultad al inicio del semestre</li>
+          <li>Campañas en redes sociales institucionales con recomendaciones personalizadas por carrera</li>
+          <li>Coordinación con docentes para integrar lecturas del acervo en programas de curso</li>
+          <li>Programa de embajadores estudiantiles por facultad</li>
+        </ul>
+        <span class="tag tag-high">🔴 Alto impacto</span>
+        <span class="tag tag-quick">⚡ Implementable rápido</span>
+      </div>
+    </div>
+
+    <div class="sug-card">
+      <div class="sug-header">
+        <div class="sug-num n2">2</div>
+        <div>
+          <div class="sug-title">Ampliar el horario vespertino y nocturno</div>
+          <div class="sug-area">Accesibilidad horaria</div>
+        </div>
+      </div>
+      <div class="sug-body">
+        El 28.4 % de préstamos ocurre entre 17h y 20h, y el 11.84 % de renovaciones entre 21h y 23h. Existe demanda real fuera del horario convencional.
+        <ul>
+          <li>Extender el horario físico hasta las 21h los martes y miércoles (días pico)</li>
+          <li>Habilitar préstamos automatizados con autoservicio (locker de libros) para horario extendido</li>
+          <li>Asegurar que el sistema de renovación en línea esté operativo las 24h con notificaciones automáticas de vencimiento</li>
+        </ul>
+        <span class="tag tag-impact">🟢 Impacto demostrado</span>
+        <span class="tag tag-med">📅 Mediano plazo</span>
+      </div>
+    </div>
+
+    <div class="sug-card">
+      <div class="sug-header">
+        <div class="sug-num n3">3</div>
+        <div>
+          <div class="sug-title">Refuerzo de acervo en títulos de alta rotación</div>
+          <div class="sug-area">Gestión de colección</div>
+        </div>
+      </div>
+      <div class="sug-body">
+        Los 10 títulos más solicitados acumulan 528 transacciones (16.4 % del total). <em>Embriología humana</em> de Moore registra 121 solo en este semestre, con 121 transacciones para un título.
+        <ul>
+          <li>Adquirir copias adicionales de los 5 títulos con >30 transacciones para reducir tiempos de espera</li>
+          <li>Negociar acceso digital o e-book institucional de los títulos top de Ciencias de la Salud</li>
+          <li>Implementar "lista de espera" digital para títulos con alta demanda simultánea</li>
+          <li>Evaluar la digitalización de capítulos de mayor uso para acceso complementario en línea</li>
+        </ul>
+        <span class="tag tag-high">🔴 Alta prioridad</span>
+        <span class="tag tag-med">📅 Mediano plazo</span>
+      </div>
+    </div>
+
+    <div class="sug-card">
+      <div class="sug-header">
+        <div class="sug-num n4">4</div>
+        <div>
+          <div class="sug-title">Estrategia anti-caída de noviembre</div>
+          <div class="sug-area">Retención de usuarios</div>
+        </div>
+      </div>
+      <div class="sug-body">
+        Los préstamos caen un 49 % de octubre (510) a noviembre (259), y llegan a solo 25 en diciembre. Esta caída coincide con la recta final del semestre cuando más se necesitan materiales de estudio.
+        <ul>
+          <li>Campaña "Recta final" en semana 10 del semestre con recomendaciones de materiales para exámenes</li>
+          <li>Extender el periodo de renovación sin penalización durante noviembre para facilitar retención de materiales</li>
+          <li>Coordinación con docentes para promover uso del acervo en preparación de exámenes parciales y finales</li>
+        </ul>
+        <span class="tag tag-quick">⚡ Implementable rápido</span>
+        <span class="tag tag-impact">🟢 Bajo costo</span>
+      </div>
+    </div>
+
+    <div class="sug-card">
+      <div class="sug-header">
+        <div class="sug-num n5">5</div>
+        <div>
+          <div class="sug-title">Fortalecer acervo para facultades con bajo promedio</div>
+          <div class="sug-area">Equidad en el servicio</div>
+        </div>
+      </div>
+      <div class="sug-body">
+        Ingeniería (prom. 2.4), Psicología (2.4) y Música (2.8) registran los promedios más bajos por usuario. Esto puede indicar acervo insuficiente o desalineado con sus necesidades curriculares.
+        <ul>
+          <li>Diagnóstico participativo con docentes y alumnos de estas facultades sobre necesidades bibliográficas</li>
+          <li>Incrementar la colección de Ingeniería con textos de programación, electrónica y sistemas (los más buscados)</li>
+          <li>Revisar vigencia de materiales de Psicología: los textos más prestados tienen alta renovación, indicando escasez de ejemplares</li>
+        </ul>
+        <span class="tag tag-med">📅 Mediano plazo</span>
+        <span class="tag tag-impact">🟢 Equidad</span>
+      </div>
+    </div>
+
+    <div class="sug-card">
+      <div class="sug-header">
+        <div class="sug-num n6">6</div>
+        <div>
+          <div class="sug-title">Programa especial para Docentes</div>
+          <div class="sug-area">Fidelización de usuarios frecuentes</div>
+        </div>
+      </div>
+      <div class="sug-body">
+        Los Docentes tienen el mayor promedio de renovaciones (<strong>8.6/persona</strong>) y el mayor promedio total (10.6 transacc/persona). Son los usuarios más fidelizados y con mayor valor de uso.
+        <ul>
+          <li>Programa de préstamo extendido (4–6 semanas) para material de apoyo a investigación docente</li>
+          <li>Alertas personalizadas de nuevas adquisiciones en áreas de especialidad de cada docente</li>
+          <li>Canal directo para solicitud de adquisición bibliográfica con criterios académicos definidos</li>
+          <li>Acceso prioritario a títulos de alta demanda para preparación de clases</li>
+        </ul>
+        <span class="tag tag-quick">⚡ Implementable rápido</span>
+        <span class="tag tag-impact">🟢 Alto valor</span>
+      </div>
+    </div>
+
+    <div class="sug-card">
+      <div class="sug-header">
+        <div class="sug-num n7">7</div>
+        <div>
+          <div class="sug-title">Dashboard de datos en tiempo real para toma de decisiones</div>
+          <div class="sug-area">Gestión con datos</div>
+        </div>
+      </div>
+      <div class="sug-body">
+        El análisis semestral revela patrones claros y accionables. Un monitoreo continuo permitiría decisiones proactivas en lugar de reactivas.
+        <ul>
+          <li>Implementar tablero de indicadores semanales: préstamos activos, títulos sin disponibilidad, usuarios nuevos</li>
+          <li>Alertas automáticas cuando un título supera 5 transacciones en una semana (señal de demanda alta)</li>
+          <li>Reporte mensual automático de tendencias comparadas con el mismo mes del año anterior</li>
+          <li>Mapa de calor horario actualizado mensualmente para ajustar horarios de atención</li>
+        </ul>
+        <span class="tag tag-med">📅 Mediano plazo</span>
+        <span class="tag tag-high">🔴 Estratégico</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card full">
+    <div class="card-title">Matriz de impacto vs esfuerzo de implementación</div>
+    <div class="chart-wrap"><canvas id="chartMatriz" height="280"></canvas></div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Informe Semestre-B 2025 · Sistema de Biblioteca · Datos del periodo 09 Ago – 04 Dic 2025
+</footer>
+
+<script>
+/* ── Defaults globales Chart.js ───────────────────── */
+Chart.defaults.color = '#8BA0BB';
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+const TOOLTIP = {
+  backgroundColor: '#0D1B2A',
+  borderColor: 'rgba(255,255,255,0.12)',
+  borderWidth: 1,
+  titleColor: '#E8EDF5',
+  bodyColor: '#8BA0BB',
+  padding: 12,
+  cornerRadius: 8,
+};
+const COLORS = ['#3B8EE0','#C9922B','#2DBF8A','#D94F3D','#7C4DCC',
+                '#F0BA5A','#1D8A6B','#E87070','#5CC8FF','#F5A623',
+                '#A0E080','#FF8C69','#B48EF5','#60C8B0','#FFD066'];
+
+/* ── NAV ─────────────────────────────────────────── */
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sec-' + btn.dataset.sec).classList.add('active');
+  });
+});
+
+/* ── HELPERS ─────────────────────────────────────── */
+function mkBar(id, labels, datasets, opts = {}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  return new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 12, padding: 16 } }, tooltip: TOOLTIP },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#8BA0BB' } },
+        y: { grid: { color: 'rgba(255,255,255,.06)' }, ticks: { color: '#8BA0BB' } },
+        ...opts.scales
+      },
+      ...opts
+    }
+  });
+}
+
+function mkHBar(id, labels, datasets, opts = {}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  return new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: datasets.length > 1, position: 'top', labels: { boxWidth: 12 } }, tooltip: TOOLTIP },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,.06)' }, ticks: { color: '#8BA0BB' } },
+        y: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#8BA0BB' } }
+      },
+      ...opts
+    }
+  });
+}
+
+function mkLine(id, labels, datasets, opts = {}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  return new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 12, padding: 16 } }, tooltip: TOOLTIP },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,.04)' } },
+        y: { grid: { color: 'rgba(255,255,255,.06)' } }
+      },
+      ...opts
+    }
+  });
+}
+
+function mkDoughnut(id, labels, data, colors) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  return new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{ data, backgroundColor: colors, borderColor: '#0D1B2A', borderWidth: 2, hoverOffset: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { position: 'right', labels: { boxWidth: 12, padding: 12, font: { size: 11 } } }, tooltip: TOOLTIP },
+      cutout: '55%'
+    }
+  });
+}
+
+/* ════ SECCIÓN 1: RESUMEN ════ */
+mkDoughnut('chartDonut',
+  ['Préstamos (59.93 %)', 'Renovaciones (40.07 %)'],
+  [1931, 1291],
+  ['#3B8EE0', '#C9922B']
+);
+
+mkBar('chartHistorico',
+  ['Ago-Dic\n2024', 'Ene-May\n2025', 'Verano\n2025', 'Ago-Dic\n2025'],
+  [
+    { label: 'Inscritos presencial', data: [2267, 2171, 177, 2255], backgroundColor: 'rgba(59,142,224,.25)', borderColor: '#3B8EE0', borderWidth: 1 },
+    { label: 'Usuarios activos',     data: [599, 408, 168, 537],  backgroundColor: '#C9922B', borderWidth: 0, borderRadius: 4 }
+  ],
+  {
+    scales: {
+      y: { grid: { color: 'rgba(255,255,255,.06)' } },
+      y1: {
+        type: 'linear', position: 'right', display: true,
+        grid: { drawOnChartArea: false },
+        ticks: { callback: v => v + '%', color: '#2DBF8A' }
+      }
+    },
+    plugins: {
+      tooltip: TOOLTIP,
+      legend: { position: 'top', labels: { boxWidth: 12 } }
+    }
+  }
+);
+
+new Chart(document.getElementById('chartComparativa'), {
+  type: 'bar',
+  data: {
+    labels: ['Ago-Dic 2024', 'Ene-May 2025', 'Verano 2025', 'Ago-Dic 2025'],
+    datasets: [
+      { label: 'Préstamos',    data: [2200, 1580, 640, 1931], backgroundColor: 'rgba(59,142,224,.8)',  borderRadius: 4, borderSkipped: false },
+      { label: 'Renovaciones', data: [1366, 983,  396, 1291], backgroundColor: 'rgba(201,146,43,.8)', borderRadius: 4, borderSkipped: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 12 } }, tooltip: TOOLTIP },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,.04)' }, stacked: false },
+      y: { grid: { color: 'rgba(255,255,255,.06)' }, stacked: false }
+    }
+  }
+});
+
+mkDoughnut('chartColecciones',
+  ['Infantil (3.59 %)', 'Creacionista (1.62 %)', 'Rec. Didácticos (0.30 %)', 'Consulta (0.12 %)', 'Resto (94.37 %)'],
+  [70, 54, 10, 4, 3094],
+  ['#3B8EE0','#C9922B','#2DBF8A','#7C4DCC','rgba(255,255,255,.06)']
+);
+
+mkLine('chartColTendencia',
+  ['Ago-Dic 2024', 'Ene-May 2025', 'Verano 2025', 'Ago-Dic 2025'],
+  [
+    { label: 'Colección Infantil %',     data: [3.59, 3.36, 12.55, 2.10], borderColor: '#3B8EE0', backgroundColor: 'rgba(59,142,224,.1)', fill: true, tension: 0.4, pointRadius: 5 },
+    { label: 'Colección Creacionista %', data: [0.62, 1.17, 0,     1.62], borderColor: '#C9922B', backgroundColor: 'rgba(201,146,43,.1)', fill: true, tension: 0.4, pointRadius: 5 }
+  ],
+  { scales: { y: { ticks: { callback: v => v + ' %' } } } }
+);
+
+/* ════ SECCIÓN 2: CATEGORÍAS ════ */
+const catLabels = ['Alumnos Lic.', 'Docentes', 'P. Apoyo', 'Prepa', 'Usuarios temp.', 'Posgrado', 'Técnicas'];
+mkDoughnut('chartCatPrestamos', catLabels,
+  [1428, 283, 113, 46, 31, 16, 14],
+  COLORS
+);
+mkDoughnut('chartCatRenos', catLabels,
+  [886, 292, 79, 21, 0, 9, 4],
+  COLORS
+);
+
+// Promedios
+const promPData = [
+  { label: 'Usuarios temp.', val: 7.8 },
+  { label: 'Docentes',       val: 5.4 },
+  { label: 'Posgrado',       val: 4.0 },
+  { label: 'P. Apoyo',       val: 3.9 },
+  { label: 'Prepa',          val: 3.8 },
+  { label: 'Alumnos Lic.',   val: 3.4 },
+  { label: 'Técnicas',       val: 2.3 },
+];
+const maxP = 7.8;
+promPData.forEach(d => {
+  document.getElementById('promPrestamos').innerHTML +=
+    `<div class="prog-row">
+      <div class="prog-header"><span class="prog-label">${d.label}</span><span class="prog-val">${d.val}</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${(d.val/maxP*100).toFixed(0)}%; background: linear-gradient(to right, #3B8EE0, #5CC8FF);"></div></div>
+    </div>`;
+});
+const promRData = [
+  { label: 'Docentes',     val: 8.6 },
+  { label: 'P. Apoyo',     val: 5.3 },
+  { label: 'Alumnos Lic.', val: 4.2 },
+  { label: 'Posgrado',     val: 3.0 },
+  { label: 'Prepa',        val: 2.6 },
+  { label: 'Técnicas',     val: 2.0 },
+];
+const maxR = 8.6;
+promRData.forEach(d => {
+  document.getElementById('promRenos').innerHTML +=
+    `<div class="prog-row">
+      <div class="prog-header"><span class="prog-label">${d.label}</span><span class="prog-val">${d.val}</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${(d.val/maxR*100).toFixed(0)}%; background: linear-gradient(to right, #C9922B, #F0BA5A);"></div></div>
+    </div>`;
+});
+
+mkBar('chartCatCombo', catLabels, [
+  { label: 'Préstamos',    data: [1428,283,113,46,31,16,14], backgroundColor: 'rgba(59,142,224,.85)', borderRadius: 4 },
+  { label: 'Renovaciones', data: [886, 292, 79,21, 0, 9, 4], backgroundColor: 'rgba(201,146,43,.85)', borderRadius: 4 }
+]);
+
+/* ════ SECCIÓN 3: FACULTADES ════ */
+const facLabels = ['Cs. Salud','Artes y Com.','Cs. Jurídicas','Teología','Cs. Estom.','P. Apoyo','Cs. Educ.','Psicología','Ing. y Tec.','Preparatoria','Prep. servicio','Música','Español'];
+const facPrest  = [834,175,173,165,136,113,111,82,50,47,27,14,4];
+const facRenos  = [628,119,159, 64, 76, 79, 79,25,39,21, 0, 2,0];
+const facTotal  = facPrest.map((p,i) => p + facRenos[i]);
+
+mkBar('chartFacTotal', facLabels, [
+  { label: 'Préstamos',    data: facPrest, backgroundColor: 'rgba(59,142,224,.85)', borderRadius: 4 },
+  { label: 'Renovaciones', data: facRenos, backgroundColor: 'rgba(201,146,43,.75)', borderRadius: 4 }
+]);
+
+mkDoughnut('chartFacPie',
+  ['Cs. Salud 43.2%','Artes 9.1%','Jurídicas 9.0%','Teología 8.5%','Estom. 7.0%','P. Apoyo 5.9%','Cs. Educ. 5.8%','Psicología 4.2%','Ing. 2.6%','Otros 4.7%'],
+  [834,175,173,165,136,113,111,82,50,91],
+  COLORS
+);
+
+mkHBar('chartFacProm',
+  ['Prep. servicio','Cs. Jurídicas','Cs. Salud','P. Apoyo','Teología','Prepa','Cs. Estom.','Artes y Com.','Música','Cs. Educ.','Psicología','Ing. y Tec.'],
+  [{ data: [13.5,8.1,7.3,6.2,5.3,5.2,5.2,5.2,3.2,4.6,3.1,4.2],
+     backgroundColor: facTotal.slice(0,12).map((_,i) => COLORS[i % COLORS.length]),
+     borderRadius: 4, label: 'Promedio' }]
+);
+
+// Tabla facultades
+const facTblBody = document.getElementById('tableFacBody');
+const maxFac = Math.max(...facTotal);
+facLabels.forEach((f, i) => {
+  if (facTotal[i] === 0) return;
+  const pct = (facTotal[i] / 3222 * 100).toFixed(2);
+  facTblBody.innerHTML += `<tr>
+    <td>${f}</td>
+    <td class="num">${facPrest[i].toLocaleString()}</td>
+    <td class="num">${facRenos[i].toLocaleString()}</td>
+    <td class="num"><strong>${facTotal[i].toLocaleString()}</strong></td>
+    <td class="num">${pct} %</td>
+    <td class="bar-cell"><div class="mini-bar" style="width:${(facTotal[i]/maxFac*100).toFixed(0)}%"></div></td>
+  </tr>`;
+});
+
+/* ════ SECCIÓN 4: ESCUELAS ════ */
+const escLabelsPrest = ['Médico Cirujano','Teología','Enfermería','Cirujano Dentista','P. Apoyo','T. Física y Rehab.','Derecho','Arquitectura','Psicología Clínica','Admón. y Neg.','Prepa','Q. Clínico Biólogo','Artes Visuales','Ing. Sist. Comp.','Diseño Com. Visual'];
+const escValsPrest   = [516,165,145,122,113,93,90,76,55,53,47,42,38,35,31];
+
+mkHBar('chartEscPrest', escLabelsPrest.slice().reverse(),
+  [{ data: escValsPrest.slice().reverse(), backgroundColor: '#3B8EE0', borderRadius: 3, label: 'Préstamos' }]
+);
+
+const escLabelsRenos = ['Médico Cirujano','T. Física y Rehab.','Derecho','Enfermería','P. Apoyo','Cirujano Dentista','Teología','Arquitectura','Admón. y Neg.','Diseño Com. Visual','Contaduría Pública','Ing. Sist. Comp.','Ens. Matemáticas','Artes Visuales','Q. Clínico Biólogo'];
+const escValsRenos   = [400,110,92,79,79,72,64,48,35,34,31,29,28,26,22];
+
+mkHBar('chartEscRenos', escLabelsRenos.slice().reverse(),
+  [{ data: escValsRenos.slice().reverse(), backgroundColor: '#C9922B', borderRadius: 3, label: 'Renovaciones' }]
+);
+
+mkBar('chartEscPromRenos',
+  ['Ens. Inglés','Admón. y Neg.','Diseño Com.','Derecho','Doc. Gest. Educ.','M. Salud Pública','Enfermería','Ens. Cs. Sociales','M. Gest. Curr.','Ens. Matemáticas','T. Física','P. Apoyo','Artes Visuales','Médico Cirujano','Cirujano Dentista'],
+  [{ label: 'Promedio renovaciones/usuario',
+     data: [10,8.8,8.5,8.4,7.0,6.5,6.1,6.0,6.0,5.6,5.5,5.3,5.2,5.2,5.1],
+     backgroundColor: COLORS.slice(0, 15).map((c,i) => `hsl(${200 + i*10}, 70%, 55%)`),
+     borderRadius: 4 }]
+);
+
+/* ════ SECCIÓN 5: TEMPORAL ════ */
+const mesLabels = ['Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+mkBar('chartMes', mesLabels, [
+  { label: 'Préstamos',    data: [599,538,510,259,25], backgroundColor: 'rgba(59,142,224,.85)', borderRadius: 4 },
+  { label: 'Renovaciones', data: [199,425,378,263,26], backgroundColor: 'rgba(201,146,43,.85)', borderRadius: 4 }
+]);
+
+const diaLabelP = ['Miércoles','Jueves','Martes','Lunes','Domingo','Viernes'];
+mkBar('chartDiaP', diaLabelP,
+  [{ data: [426,417,410,363,162,153],
+     backgroundColor: ['#3B8EE0','#3B8EE0','#3B8EE0','#3B8EE0','#D94F3D','#8BA0BB'],
+     borderRadius: 4, label: 'Préstamos' }]
+);
+
+const diaLabelR = ['Martes','Miércoles','Lunes','Domingo','Jueves','Viernes','Sábado'];
+mkBar('chartDiaR', diaLabelR,
+  [{ data: [293,279,242,169,144,107,57],
+     backgroundColor: ['#C9922B','#C9922B','#C9922B','#D94F3D','#C9922B','#8BA0BB','#8BA0BB'],
+     borderRadius: 4, label: 'Renovaciones' }]
+);
+
+mkLine('chartHoraP',
+  ['7h','8h','9h','10h','11h','12h','13h','14h','15h','16h','17h','18h','19h','20h'],
+  [{
+    label: 'Préstamos por hora',
+    data: [2,73,118,176,146,224,104,95,150,148,199,207,181,108],
+    borderColor: '#3B8EE0', backgroundColor: 'rgba(59,142,224,.15)', fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 7
+  }]
+);
+
+mkLine('chartHoraR',
+  ['0h','1h','2h','3h','4h','5h','6h','7h','8h','9h','10h','11h','12h','13h','14h','15h','16h','17h','18h','19h','20h','21h','22h','23h'],
+  [{
+    label: 'Renovaciones por hora',
+    data: [4,0,4,3,14,1,88,129,91,152,81,87,93,73,78,48,43,50,34,38,31,44,67,38],
+    borderColor: '#C9922B', backgroundColor: 'rgba(201,146,43,.15)', fill: true, tension: 0.4, pointRadius: 3, pointHoverRadius: 6
+  }]
+);
+
+/* ════ SECCIÓN 6: TEMAS ════ */
+const temaLabels = ['Religión','Anatomía humana','Adm. y Cont.','Psicología','Enfermería','Arquitectura','Derecho','Embriología','Histología','Fisiología'];
+mkHBar('chartTemaP', temaLabels.slice().reverse(),
+  [{ data: [296,147,118,101,100,87,87,76,71,55].reverse(),
+     backgroundColor: temaLabels.map((_,i) => COLORS[i]), borderRadius: 3, label: 'Préstamos' }]
+);
+
+const temaLabelsR = ['Religión','Adm. y Cont.','Anatomía humana','Derecho','Embriología','Histología','Arquitectura','Enfermería','Psicología','Microbiología'];
+mkHBar('chartTemaR', temaLabelsR.slice().reverse(),
+  [{ data: [123,102,100,89,75,59,55,51,50,43].reverse(),
+     backgroundColor: temaLabelsR.map((_,i) => COLORS[i]), borderRadius: 3, label: 'Renovaciones' }]
+);
+
+/* ════ SECCIÓN 7: USUARIOS ════ */
+const usrCatPLabels = ['Alumnos Lic.','Docentes','P. Apoyo','Alumnos Prepa.','Técnicas','Posgrado','Usuarios Temp.'];
+mkDoughnut('chartUsrCatP', usrCatPLabels, [420,52,29,12,6,4,4], COLORS);
+mkDoughnut('chartUsrCatR', ['Alumnos Lic.','Docentes','P. Apoyo','Alumnos Prepa.','Posgrado','Técnicas'],
+  [211,34,15,8,3,2], COLORS);
+
+const usrFacLabels = ['Cs. Salud','Artes y Com.','Teología','Cs. Estom.','Cs. Educ.','Cs. Jurídicas','Psicología','P. Apoyo','Ing. y Tec.','Prepa'];
+mkHBar('chartUsrFacP', usrFacLabels.slice().reverse(),
+  [{ data: [200,57,43,41,40,40,34,29,21,13].reverse(),
+     backgroundColor: '#3B8EE0', borderRadius: 3, label: 'Usuarios' }]
+);
+mkHBar('chartUsrFacR', usrFacLabels.slice().reverse(),
+  [{ data: [119,30,21,16,19,23,12,15,9,8].reverse(),
+     backgroundColor: '#C9922B', borderRadius: 3, label: 'Usuarios' }]
+);
+
+/* ════ SECCIÓN 8: SUGERENCIAS – MATRIZ ════ */
+new Chart(document.getElementById('chartMatriz'), {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      label: 'Sugerencias',
+      data: [
+        { x: 3, y: 9, r: 18, label: '1. Captación', color: '#D94F3D' },
+        { x: 7, y: 7, r: 14, label: '2. Horario',   color: '#C9922B' },
+        { x: 6, y: 9, r: 16, label: '3. Acervo',    color: '#3B8EE0' },
+        { x: 2, y: 8, r: 12, label: '4. Nov.',       color: '#2DBF8A' },
+        { x: 5, y: 7, r: 13, label: '5. Equity',     color: '#7C4DCC' },
+        { x: 2, y: 9, r: 15, label: '6. Docentes',   color: '#F0BA5A' },
+        { x: 8, y: 8, r: 14, label: '7. Dashboard',  color: '#5CC8FF' },
+      ],
+      backgroundColor: ctx => {
+        const d = ctx.raw;
+        return d ? d.color + 'BB' : '#fff';
+      },
+      borderColor: ctx => {
+        const d = ctx.raw;
+        return d ? d.color : '#fff';
+      },
+      borderWidth: 2,
+      pointStyle: 'circle',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: {
+      tooltip: {
+        ...TOOLTIP,
+        callbacks: {
+          label: ctx => ` ${ctx.raw.label}  |  Esfuerzo: ${ctx.raw.x}  |  Impacto: ${ctx.raw.y}`
+        }
+      },
+      legend: { display: false }
+    },
+    scales: {
+      x: {
+        min: 0, max: 10,
+        title: { display: true, text: '← Bajo esfuerzo   ·   Alto esfuerzo →', color: '#8BA0BB', font: { size: 12 } },
+        grid: { color: 'rgba(255,255,255,.06)' }
+      },
+      y: {
+        min: 0, max: 10,
+        title: { display: true, text: '↑ Alto impacto', color: '#8BA0BB', font: { size: 12 } },
+        grid: { color: 'rgba(255,255,255,.06)' }
+      }
+    }
+  },
+  plugins: [{
+    afterDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      chart.data.datasets[0].data.forEach(d => {
+        if (!d) return;
+        const px = x.getPixelForValue(d.x);
+        const py = y.getPixelForValue(d.y);
+        ctx.save();
+        ctx.font = 'bold 11px DM Sans';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(d.label, px, py + 28);
+        ctx.restore();
+      });
+      // Quadrant labels
+      ctx.save();
+      ctx.font = '10px DM Sans';
+      ctx.fillStyle = 'rgba(139,160,187,0.4)';
+      ctx.fillText('Ganar fácil →', left + 10, top + 14);
+      ctx.fillText('← Largo plazo', right - 90, top + 14);
+      ctx.restore();
+    }
+  }]
+});
+
+/* ── Animación de progress bars ─────────────────── */
+setTimeout(() => {
+  document.querySelectorAll('.prog-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { el.style.width = w; });
+    });
+  });
+}, 300);
+</script>
+</body>
+</html>
